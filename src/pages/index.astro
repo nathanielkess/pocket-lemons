@@ -1,5 +1,6 @@
 ---
 import Card from "../components/card.astro";
+import Header from "../components/header.astro";
 // import Chip from "../components/chip.astro";
 
 // Put all your links here
@@ -41,18 +42,22 @@ const links: Link[] = [
     </style>
   </head>
   <body
-    class='bg-[#1e1e1e] flex justify-center items-center w-screen h-screen font-[Geist] text-white'
+    class='bg-[#1e1e1e] font-[Geist] text-white min-h-screen'
   >
-    <main class='w-[80%] flex flex-col gap-8'>
-      <h1 class='md:text-6xl text-4xl font-black text-center'>Pocket Lemons 🍋</h1>
-      <div class='grid justify-center gap-4'>
-        {
-          links.map(({ desc, link, icon }) => {
-            return <Card {desc} {link} {icon} />;
-          })
-        }
+    <Header currentPage="home" />
+    
+    <main class='pt-20 flex justify-center items-center min-h-screen'>
+      <div class='w-[80%] flex flex-col gap-8'>
+        <h1 class='md:text-6xl text-4xl font-black text-center'>Pocket Lemons 🍋</h1>
+        <div class='grid justify-center gap-4'>
+          {
+            links.map(({ desc, link, icon }) => {
+              return <Card {desc} {link} {icon} />;
+            })
+          }
+        </div>
+        <p class='text-center mx-auto'>Pocket Lemons LLC | <a href="mailto:nathaniel@pocketlemons.com">nathaniel@pocketlemons.com</a></p>
       </div>
-      <p class='text-center mx-auto'>Pocket Lemons LLC | <a href="mailto:nathaniel@pocketlemons.com">nathaniel@pocketlemons.com</a></p>
     </main>
   </body>
 </html>
